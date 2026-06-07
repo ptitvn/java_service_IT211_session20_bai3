@@ -1,0 +1,33 @@
+### 1. Tạo user (nếu chưa có trong DB)
+POST http://localhost:8080/api/inventory/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456",
+  "email": "admin@example.com"
+}
+
+### 2. Đăng nhập lấy Token
+POST http://localhost:8080/api/inventory/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+
+### 3. Gọi API my-summary để kiểm tra thống kê
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...   <-- accessToken thật
+
+### 4. Đăng xuất
+POST http://localhost:8080/api/inventory/auth/logout
+Content-Type: application/json
+
+"eyJhbGciOiJIUzI1NiIsInR5cCI6..."  
+
+### 5. Gọi lại API my-summary bằng token vừa bị revoke (mong đợi lỗi 401)
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...   <-- accessToken cũ
